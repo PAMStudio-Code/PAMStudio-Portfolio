@@ -3,11 +3,16 @@ import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pamstudio.vercel.app'),
-  // Explicit title format prevents Google from attaching "- Vercel"
-  title: 'PAMStudio',
+  title: {
+    default: 'PAMStudio (PAM Studio) — AI Web & Software Portfolio',
+    template: '%s | PAMStudio',
+  },
   description:
-    'PAMStudio builds cutting-edge web applications, clean modern interfaces, and intelligent AI-powered software engineered with Next.js and Tailwind CSS.',
+    'PAMStudio (PAM Studio) builds interactive web apps, clean modern interfaces, and AI software with Next.js.',
   applicationName: 'PAMStudio',
+  alternates: {
+    canonical: '/',
+  },
   keywords: [
     'PAMStudio',
     'PAM Studio',
@@ -20,9 +25,9 @@ export const metadata: Metadata = {
     icon: '/icon.png',
   },
   openGraph: {
-    title: 'PAMStudio • Smart AI Web Development & Interactive Experiences',
+    title: 'PAMStudio (PAM Studio) • AI Web Development & Interactive Software',
     description:
-      'PAMStudio builds cutting-edge web applications, clean modern interfaces, and intelligent AI-powered software engineered with Next.js and Tailwind CSS.',
+      'PAMStudio (PAM Studio) builds interactive web apps, clean modern interfaces, and AI software with Next.js.',
     url: 'https://pamstudio.vercel.app',
     siteName: 'PAMStudio',
     images: [
@@ -37,9 +42,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PAMStudio • Smart AI Web Development & Interactive Experiences',
+    title: 'PAMStudio (PAM Studio) • AI Web Development & Interactive Software',
     description:
-      'PAMStudio builds cutting-edge web applications, clean modern interfaces, and intelligent AI-powered software.',
+      'PAMStudio (PAM Studio) builds interactive web apps, clean modern interfaces, and AI software with Next.js.',
     images: ['/icon.png'],
   },
 }
@@ -49,7 +54,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  // Enhanced Schema explicitly tells Google your site name is "PAMStudio", not "Vercel"
   const websiteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -61,7 +65,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="icon" href="/icon.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
