@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Rocket } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { PROJECTS } from '@/lib/projects'
@@ -9,25 +8,17 @@ export function Projects() {
   return (
     <section id="work" className="border-t border-border py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-brand">
-              Selected Work
-            </p>
-            <h2 className="text-balance text-4xl font-bold tracking-tight md:text-5xl">
-              My Recent Projects
-            </h2>
-            <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-              A collection of projects built using the power of Artificial Intelligence and modern
-              web frameworks.
-            </p>
-          </div>
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-brand transition-opacity hover:opacity-80"
-          >
-            View All Projects <ArrowRight className="size-4" />
-          </Link>
+        <Reveal className="mb-16 max-w-2xl">
+          <p className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-brand">
+            Selected Work
+          </p>
+          <h2 className="text-balance text-4xl font-bold tracking-tight md:text-5xl">
+            My Recent Projects
+          </h2>
+          <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
+            A collection of projects built using the power of Artificial Intelligence and modern
+            web frameworks.
+          </p>
         </Reveal>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-12">
@@ -85,27 +76,21 @@ export function Projects() {
                 ))}
               </div>
               <h3 className="mb-3 text-2xl font-bold transition-colors group-hover:text-brand">
-                <Link href={`/projects/${stracked.slug}`}>{stracked.title}</Link>
+                <a href={stracked.liveUrl} target="_blank" rel="noopener noreferrer">
+                  {stracked.title}
+                </a>
               </h3>
               <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
                 {stracked.shortDescription}
               </p>
-              <div className="flex flex-wrap items-center gap-6">
-                <Link
-                  href={`/projects/${stracked.slug}`}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-brand transition-opacity hover:opacity-80"
-                >
-                  Case Study <ArrowRight className="size-4" />
-                </Link>
-                <a
-                  href={stracked.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-white"
-                >
-                  Launch App <ArrowUpRight className="size-4" />
-                </a>
-              </div>
+              <a
+                href={stracked.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-brand transition-opacity hover:opacity-80"
+              >
+                Launch App <ArrowRight className="size-4" />
+              </a>
             </div>
           </Reveal>
 
