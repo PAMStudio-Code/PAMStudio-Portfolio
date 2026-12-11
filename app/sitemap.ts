@@ -1,13 +1,12 @@
 import type { MetadataRoute } from 'next'
+import { PROJECTS } from '@/lib/projects'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://pamstudio.vercel.app'
   const lastModified = new Date()
 
-  const projectSlugs = ['stracked', 'aspira', 'encyclopedia-cilponica']
-
-  const projectRoutes: MetadataRoute.Sitemap = projectSlugs.map((slug) => ({
-    url: `${baseUrl}/projects/${slug}`,
+  const projectRoutes: MetadataRoute.Sitemap = PROJECTS.map((project) => ({
+    url: `${baseUrl}/projects/${project.slug}`,
     lastModified,
     changeFrequency: 'monthly',
     priority: 0.8,
