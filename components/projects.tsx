@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, CheckCircle2, Clock, Github, Mic } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, CheckCircle2, Clock, Code2, Mic } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { PROJECTS } from '@/lib/projects'
 
@@ -191,7 +191,7 @@ export function Projects() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-brand transition-opacity hover:opacity-80"
               >
-                <Github className="size-4" /> View on GitHub
+                <Code2 className="size-4" /> View on GitHub
               </a>
             </div>
           </Reveal>
