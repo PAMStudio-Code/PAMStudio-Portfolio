@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, CheckCircle2, Clock, Code2, Mic } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, CheckCircle2, Clock, Code2 } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { PROJECTS } from '@/lib/projects'
 
@@ -127,9 +127,12 @@ export function Projects() {
                 <span className="absolute bottom-5 right-4">React</span>
               </div>
 
-              <div className="relative flex size-24 items-center justify-center rounded-2xl border border-white/10 bg-[#11141a]/90 transition-transform duration-700 group-hover:scale-110">
-                <Mic className="size-11 text-brand" />
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/aspira-logo.png"
+                alt="ASPIRA logo"
+                className="relative size-24 object-contain drop-shadow-[0_0_24px_rgba(245,158,11,0.35)] transition-transform duration-700 group-hover:scale-110"
+              />
 
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11141a]/80 via-transparent to-transparent" />
 
