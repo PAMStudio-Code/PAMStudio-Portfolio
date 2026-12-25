@@ -1,9 +1,10 @@
-import { ArrowRight, ArrowUpRight, Rocket } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, CheckCircle2, Clock, Github, Mic } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { PROJECTS } from '@/lib/projects'
 
 export function Projects() {
-  const stracked = PROJECTS[0]
+  const stracked = PROJECTS.find((p) => p.slug === 'stracked')!
+  const aspira = PROJECTS.find((p) => p.slug === 'aspira')!
 
   return (
     <section id="work" className="border-t border-border py-24 md:py-32">
@@ -22,7 +23,8 @@ export function Projects() {
         </Reveal>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-12">
-          <Reveal className="group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-[0_24px_60px_-20px_rgba(99,102,241,0.35)]">
+          {/* Featured Live Project: Stracked Class 10 */}
+          <Reveal className="group overflow-hidden rounded-2xl border border-border bg-[#11141a] transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-[0_24px_60px_-20px_rgba(99,102,241,0.35)]">
             <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-background">
               <div
                 aria-hidden="true"
@@ -39,7 +41,7 @@ export function Projects() {
               >
                 <span className="absolute left-3 top-2">AI Product Development Services</span>
                 <span className="absolute right-4 top-4">Full Stack Web Apps</span>
-                <span className="absolute left-6 top-14">TailWind CSS</span>
+                <span className="absolute left-6 top-14">Tailwind CSS</span>
                 <span className="absolute right-6 top-16">TypeScript</span>
                 <span className="absolute bottom-14 left-4">React</span>
                 <span className="absolute bottom-10 right-8">Vercel</span>
@@ -52,16 +54,18 @@ export function Projects() {
                 alt="Stracked logo"
                 className="relative size-24 transition-transform duration-700 group-hover:scale-110"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-card/60 via-transparent to-transparent" />
-              <a
-                href={stracked.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-0 backdrop-blur-md transition-all duration-300 hover:bg-brand group-hover:opacity-100"
-                aria-label="Open Stracked live site"
-              >
-                <ArrowUpRight className="size-5" />
-              </a>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11141a]/80 via-transparent to-transparent" />
+              {stracked.liveUrl && (
+                <a
+                  href={stracked.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-0 backdrop-blur-md transition-all duration-300 hover:bg-brand group-hover:opacity-100"
+                  aria-label="Open Stracked live site"
+                >
+                  <ArrowUpRight className="size-5" />
+                </a>
+              )}
             </div>
 
             <div className="p-8">
@@ -94,24 +98,102 @@ export function Projects() {
             </div>
           </Reveal>
 
+          {/* In Progress Project: ASPIRA */}
           <Reveal
             delay={120}
-            className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border p-12 text-center md:mt-16"
+            className="group overflow-hidden rounded-2xl border border-border bg-[#11141a] transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-[0_24px_60px_-20px_rgba(99,102,241,0.25)]"
           >
-            <div className="mb-6 flex size-16 items-center justify-center rounded-full bg-secondary">
-              <Rocket className="size-7 text-brand" />
+            <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-background">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-[0.5]"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(to right, oklch(1 0 0 / 6%) 1px, transparent 1px), linear-gradient(to bottom, oklch(1 0 0 / 6%) 1px, transparent 1px)',
+                  backgroundSize: '22px 22px',
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 select-none overflow-hidden font-mono text-[10px] leading-5 text-brand/25"
+              >
+                <span className="absolute left-3 top-2">Manifest V3</span>
+                <span className="absolute right-4 top-4">Web Workers</span>
+                <span className="absolute left-6 top-14">ONNX WASM</span>
+                <span className="absolute right-6 top-16">whisper-tiny.en</span>
+                <span className="absolute bottom-14 left-4">properNouns.ts</span>
+                <span className="absolute bottom-10 right-8">punctuation.ts</span>
+                <span className="absolute bottom-3 left-10">TypeScript</span>
+                <span className="absolute bottom-5 right-4">React</span>
+              </div>
+
+              <div className="relative flex size-24 items-center justify-center rounded-2xl border border-white/10 bg-[#11141a]/90 transition-transform duration-700 group-hover:scale-110">
+                <Mic className="size-11 text-brand" />
+              </div>
+
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11141a]/80 via-transparent to-transparent" />
+
+              {/* Status Badge */}
+              <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-white/90 backdrop-blur-md">
+                <Clock className="size-3.5 text-brand" />
+                In Progress
+              </span>
             </div>
-            <h3 className="mb-2 text-xl font-bold">More in progress</h3>
-            <p className="mb-6 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              I&apos;m currently building and training new AI applications. Check back soon for my
-              next launch.
-            </p>
-            <a
-              href="#contact"
-              className="rounded-full bg-secondary px-6 py-3 text-sm font-medium transition-colors hover:bg-accent"
-            >
-              Get in touch
-            </a>
+
+            <div className="p-8">
+              <div className="mb-4 flex flex-wrap gap-2">
+                {aspira.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <h3 className="mb-3 text-2xl font-bold transition-colors group-hover:text-brand">
+                <a href={aspira.repoUrl} target="_blank" rel="noopener noreferrer">
+                  {aspira.title}
+                </a>
+              </h3>
+
+              <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
+                {aspira.shortDescription}
+              </p>
+
+              {aspira.milestones && (
+                <div className="mb-6 rounded-xl border border-border/80 bg-background/40 p-4">
+                  <p className="mb-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-muted-foreground">
+                    Current Milestones
+                  </p>
+                  <ul className="space-y-2 text-xs leading-relaxed text-muted-foreground">
+                    {aspira.milestones.map((milestone) => {
+                      const isPending = milestone.startsWith('Pending verification')
+                      return (
+                        <li key={milestone} className="flex items-start gap-2">
+                          {isPending ? (
+                            <Clock className="mt-0.5 size-3.5 shrink-0 text-amber-400/90" />
+                          ) : (
+                            <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-brand" />
+                          )}
+                          <span className="font-mono text-[11px] text-white/80">{milestone}</span>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              )}
+
+              <a
+                href={aspira.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-brand transition-opacity hover:opacity-80"
+              >
+                <Github className="size-4" /> View on GitHub
+              </a>
+            </div>
           </Reveal>
         </div>
       </div>
