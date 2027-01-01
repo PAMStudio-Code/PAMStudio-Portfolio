@@ -36,6 +36,34 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
+    slug: 'avianlog',
+    title: 'AvianLog',
+    status: 'Live',
+    shortDescription:
+      'A mobile-friendly personal birdwatching e-album for logging confirmed sightings with photos, dates, locations, rarity filtering, AI-assisted ID notes, and live IUCN conservation status lookups.',
+    overview:
+      'Built and published via Google AI Studio, AvianLog uses browser IndexedDB (with localStorage fallback and JSON photo backups) alongside a Node.js/Express backend powered by the @google/genai SDK and live Wikipedia Taxobox API lookups. It also supports 6-digit PIN two-device sync.',
+    liveUrl: 'https://avianlog.ai.studio',
+    logoUrl: '/avianlog-logo.jpg',
+    tags: ['AI App', 'Full Stack', 'IndexedDB'],
+    stack: [
+      'React 19',
+      'TypeScript',
+      'Vite 8',
+      'Tailwind CSS v4',
+      'Node.js',
+      'Express',
+      '@google/genai',
+      'IndexedDB',
+    ],
+    highlights: [
+      'Server-side bird identification and photo action descriptions via @google/genai SDK',
+      'Live Wikipedia Taxobox API lookups for IUCN Red List conservation status',
+      'Offline-first IndexedDB storage with JSON backup import/export and embedded photos',
+      '6-digit PIN two-device sync via temporary server-side rooms with auto-restore',
+    ],
+  },
+  {
     slug: 'aspira',
     title: 'ASPIRA',
     status: 'In Progress',
@@ -44,6 +72,7 @@ export const PROJECTS: ProjectItem[] = [
     overview:
       'Browser-based voice-to-text AI Chrome Extension (Manifest V3) running quantized Whisper inference inside a Web Worker with post-processing for brand casing and spoken punctuation.',
     repoUrl: 'https://github.com/PAMStudio-Code/Aspira--Voice-to-Text-AI',
+    logoUrl: '/aspira-logo.png',
     tags: ['Chrome Extension (MV3)', 'Local AI', 'Voice-to-Text'],
     stack: [
       'Chrome Extension (MV3)',
