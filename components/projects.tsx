@@ -4,6 +4,7 @@ import { PROJECTS } from '@/lib/projects'
 
 export function Projects() {
   const stracked = PROJECTS.find((p) => p.slug === 'stracked')!
+  const avianlog = PROJECTS.find((p) => p.slug === 'avianlog')!
   const aspira = PROJECTS.find((p) => p.slug === 'aspira')!
 
   return (
@@ -98,10 +99,94 @@ export function Projects() {
             </div>
           </Reveal>
 
+          {/* Live Project: AvianLog */}
+          <Reveal
+            delay={100}
+            className="group overflow-hidden rounded-2xl border border-border bg-[#11141a] transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-[0_24px_60px_-20px_rgba(134,167,137,0.3)]"
+          >
+            <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-background">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-[0.5]"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(to right, oklch(1 0 0 / 6%) 1px, transparent 1px), linear-gradient(to bottom, oklch(1 0 0 / 6%) 1px, transparent 1px)',
+                  backgroundSize: '22px 22px',
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 select-none overflow-hidden font-mono text-[10px] leading-5 text-brand/25"
+              >
+                <span className="absolute left-3 top-2">Google AI Studio</span>
+                <span className="absolute right-4 top-4">React 19 + Vite 8</span>
+                <span className="absolute left-6 top-14">@google/genai</span>
+                <span className="absolute right-6 top-16">IUCN Taxobox API</span>
+                <span className="absolute bottom-14 left-4">IndexedDB</span>
+                <span className="absolute bottom-10 right-8">Express + Node.js</span>
+                <span className="absolute bottom-3 left-10">Tailwind CSS v4</span>
+                <span className="absolute bottom-5 right-4">6-Digit PIN Sync</span>
+              </div>
+
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={avianlog.logoUrl}
+                alt="AvianLog logo"
+                className="relative size-28 rounded-2xl border border-white/10 object-cover shadow-2xl transition-transform duration-700 group-hover:scale-110"
+              />
+
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11141a]/80 via-transparent to-transparent" />
+
+              {avianlog.liveUrl && (
+                <a
+                  href={avianlog.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-0 backdrop-blur-md transition-all duration-300 hover:bg-brand group-hover:opacity-100"
+                  aria-label="Open AvianLog live site"
+                >
+                  <ArrowUpRight className="size-5" />
+                </a>
+              )}
+            </div>
+
+            <div className="p-8">
+              <div className="mb-4 flex flex-wrap gap-2">
+                {avianlog.stack.slice(0, 5).map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <h3 className="mb-3 text-2xl font-bold transition-colors group-hover:text-brand">
+                <a href={avianlog.liveUrl} target="_blank" rel="noopener noreferrer">
+                  {avianlog.title}
+                </a>
+              </h3>
+
+              <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
+                {avianlog.shortDescription}
+              </p>
+
+              <a
+                href={avianlog.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-brand transition-opacity hover:opacity-80"
+              >
+                Launch App <ArrowRight className="size-4" />
+              </a>
+            </div>
+          </Reveal>
+
           {/* In Progress Project: ASPIRA */}
           <Reveal
-            delay={120}
-            className="group overflow-hidden rounded-2xl border border-border bg-[#11141a] transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-[0_24px_60px_-20px_rgba(99,102,241,0.25)]"
+            delay={180}
+            className="group overflow-hidden rounded-2xl border border-border bg-[#11141a] transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-[0_24px_60px_-20px_rgba(99,102,241,0.25)] md:col-span-2 lg:col-span-1"
           >
             <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-background">
               <div
@@ -129,7 +214,7 @@ export function Projects() {
 
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/aspira-logo.png"
+                src={aspira.logoUrl}
                 alt="ASPIRA logo"
                 className="relative size-24 object-contain drop-shadow-[0_0_24px_rgba(245,158,11,0.35)] transition-transform duration-700 group-hover:scale-110"
               />
