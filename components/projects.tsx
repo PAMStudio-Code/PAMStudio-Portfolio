@@ -118,9 +118,9 @@ export function Projects() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 select-none overflow-hidden font-mono text-[10px] leading-5 text-brand/25"
               >
-                <span className="absolute left-3 top-2">Google AI Studio</span>
+                <span className="absolute left-3 top-2">Vite 8</span>
                 <span className="absolute right-4 top-4">React 19 + Vite 8</span>
-                <span className="absolute left-6 top-14">@google/genai</span>
+                <span className="absolute left-6 top-14">Node.js</span>
                 <span className="absolute right-6 top-16">IUCN Taxobox API</span>
                 <span className="absolute bottom-14 left-4">IndexedDB</span>
                 <span className="absolute bottom-10 right-8">Express + Node.js</span>
